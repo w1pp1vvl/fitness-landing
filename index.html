@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BURN — Фитнес Марафон</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+  :root {
+    --bg: #111014;
+    --bg2: #19171b;
+    --red: #df0139;
+    --red-dark: #75020f;
+    --red-deep: #51080d;
+    --gray: #c2c2c2;
+    --gray-dark: #28242a;
+    --white: #f5f5f5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    width: 1440px;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 10;
+  }
+
+  .logo {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: var(--white);
+  }
+
+  .logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links li a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: 24px;
+    transition: all 0.3s;
+  }
+
+  .nav-links li:last-child a {
+    border-color: #ff1a4f; background: rgba(223,1,57,0.15);
+    color: #ff1a4f; background: rgba(223,1,57,0.15);
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 800px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(17,16,20,0.95) 0%, rgba(17,16,20,0.4) 50%, rgba(17,16,20,0.7) 100%),
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1440&q=80') center/cover;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+    background: linear-gradient(to top, var(--bg), transparent);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 60px;
+    max-width: 800px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--red);
+    border: 1px solid var(--red-dark);
+    padding: 8px 20px;
+    border-radius: 24px;
+    margin-bottom: 30px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 92px;
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: #ff1a4f; text-shadow: 0 0 40px rgba(255,26,79,0.4);
+  }
+
+  .hero p {
+    font-size: 20px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--gray-dark);
+    color: var(--gray);
+    margin-left: 16px;
+  }
+
+  /* FEATURES BAR */
+  .features-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--gray-dark);
+    border-bottom: 1px solid var(--gray-dark);
+  }
+
+  .feature-item {
+    padding: 40px;
+    border-right: 1px solid var(--gray-dark);
+    text-align: center;
+  }
+
+  .feature-item:last-child { border-right: none; }
+
+  .feature-item h3 {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .feature-item p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 50px 60px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--gray-dark);
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--white);
+  }
+
+  .stat-value span { color: var(--red); }
+
+  /* ABOUT */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 500px;
+  }
+
+  .about-text {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--red);
+    margin-bottom: 20px;
+  }
+
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .about-text p {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .about-image {
+    background: linear-gradient(135deg, var(--red-deep), var(--bg2)),
+                url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=720&q=80') center/cover;
+    background-blend-mode: overlay;
+    min-height: 500px;
+  }
+
+  /* PROGRAM */
+  .program {
+    padding: 80px 60px;
+  }
+
+  .program-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 50px;
+  }
+
+  .program h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+  }
+
+  .advantages-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .advantage-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--gray-dark);
+    border-bottom: none;
+    min-height: 280px;
+  }
+
+  .advantage-row:last-child { border-bottom: 1px solid var(--gray-dark); }
+
+  .advantage-row:nth-child(even) .adv-image { order: -1; }
+
+  .adv-content {
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .adv-week {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+
+  .adv-content h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .adv-content p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .adv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--gray);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .adv-link:after { content: '→'; }
+
+  .adv-image {
+    background-size: cover;
+    background-position: center;
+    min-height: 280px;
+  }
+
+  .adv-img-1 {
+    background: linear-gradient(135deg, rgba(17,16,20,0.3), rgba(17,16,20,0.1)),
+                url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=720&q=80') center/cover;
+  }
+
+  .adv-img-2 {
+    background: linear-gradient(135deg, rgba(17,16,20,0.3), rgba(17,16,20,0.1)),
+                url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=720&q=80') center/cover;
+  }
+
+  .adv-img-3 {
+    background: linear-gradient(135deg, rgba(17,16,20,0.3), rgba(17,16,20,0.1)),
+                url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=720&q=80') center/cover;
+  }
+
+  .adv-img-4 {
+    background: linear-gradient(135deg, rgba(17,16,20,0.3), rgba(17,16,20,0.1)),
+                url('https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=720&q=80') center/cover;
+  }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, var(--red-deep), var(--bg2));
+    padding: 80px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    border-top: 1px solid var(--gray-dark);
+    border-bottom: 1px solid var(--gray-dark);
+  }
+
+  .cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .cta p {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-group input {
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--gray-dark);
+    border-radius: 4px;
+    color: var(--white);
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+  }
+
+  .form-group input::placeholder { color: #666; }
+
+  .form-group input:focus { border-color: var(--red); }
+
+  .form-group .btn { width: 100%; justify-content: center; margin-top: 8px; }
+
+  /* FOOTER */
+  footer {
+    padding: 50px 60px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    border-top: 1px solid var(--gray-dark);
+  }
+
+  .footer-brand .logo { margin-bottom: 16px; }
+
+  .footer-brand p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.7;
+  }
+
+  .footer-col h4 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: var(--gray);
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    text-decoration: none;
+    margin-bottom: 12px;
+  }
+
+  .footer-bottom {
+    padding: 24px 60px;
+    border-top: 1px solid var(--gray-dark);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #444;
+  }
+
+  .socials {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--gray-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--gray);
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">BURN<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Программа</a></li>
+      <li><a href="#">Результаты</a></li>
+      <li><a href="#">Отзывы</a></li>
+      <li><a href="#">Блог</a></li>
+      <li><a href="#">Записаться</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">● 21-дневный марафон</div>
+      <h1>Тело,<br>в которое<br>ты <em>влюбишься</em></h1>
+      <p>Авторская программа трансформации: тренировки, питание и поддержка куратора. Результат с первой недели.</p>
+      <div>
+        <a href="#" class="btn">Начать сейчас</a>
+        <a href="#" class="btn btn-outline">Подробнее</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES BAR -->
+  <section class="features-bar">
+    <div class="feature-item">
+      <h3>Тренировки</h3>
+      <p>30 минут в день, без инвентаря. Дома или в зале — ты выбираешь</p>
+    </div>
+    <div class="feature-item">
+      <h3>Питание</h3>
+      <p>Готовый план на каждый день. Без голодания и жёстких диет</p>
+    </div>
+    <div class="feature-item">
+      <h3>Куратор</h3>
+      <p>Персональная обратная связь и корректировка программы</p>
+    </div>
+    <div class="feature-item">
+      <h3>Сообщество</h3>
+      <p>Закрытый чат участников. Мотивация и поддержка 24/7</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-label">Участников</div>
+      <div class="stat-value">2<span>,</span>500<span>+</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Средний результат</div>
+      <div class="stat-value"><span>–</span>5 кг</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Потоков</div>
+      <div class="stat-value">14</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Дней программа</div>
+      <div class="stat-value">21</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="about-text">
+      <div class="section-tag">О марафоне</div>
+      <h2>Не просто тренировки — система изменений</h2>
+      <p>BURN — это 21-дневная программа, которая перестроит твой подход к телу. Мы не обещаем волшебство. Мы даём инструменты: тренировочный план, рацион питания и ежедневный контроль от куратора.</p>
+      <p>Программа подходит для любого уровня подготовки. 70% наших участников — новички, которые никогда не занимались системно. Результат видно уже на первой неделе.</p>
+    </div>
+    <div class="about-image"></div>
+  </section>
+
+  <!-- PROGRAM / ADVANTAGES -->
+  <section class="program">
+    <div class="program-header">
+      <div>
+        <div class="section-tag">Программа</div>
+        <h2>Что тебя ждёт</h2>
+      </div>
+    </div>
+    <div class="advantages-grid">
+      <div class="advantage-row">
+        <div class="adv-content">
+          <div class="adv-week">Неделя 1</div>
+          <h3>Запуск метаболизма</h3>
+          <p>Вводные тренировки, настройка режима питания, замеры тела. Фокус на привычку — 30 минут каждый день без перегрузок.</p>
+          <a href="#" class="adv-link">Подробнее</a>
+        </div>
+        <div class="adv-image adv-img-1"></div>
+      </div>
+      <div class="advantage-row">
+        <div class="adv-content">
+          <div class="adv-week">Неделя 2</div>
+          <h3>Сбалансированное питание</h3>
+          <p>Индивидуальный план КБЖУ, рецепты на каждый день, замена вредных привычек. Без голодания — ешь вкусно и худей.</p>
+          <a href="#" class="adv-link">Подробнее</a>
+        </div>
+        <div class="adv-image adv-img-2"></div>
+      </div>
+      <div class="advantage-row">
+        <div class="adv-content">
+          <div class="adv-week">Неделя 3</div>
+          <h3>Интенсив и результат</h3>
+          <p>Усиленные тренировки, финальные замеры, работа с куратором. Закрепление привычек на долгосрочный результат.</p>
+          <a href="#" class="adv-link">Подробнее</a>
+        </div>
+        <div class="adv-image adv-img-3"></div>
+      </div>
+      <div class="advantage-row">
+        <div class="adv-content">
+          <div class="adv-week">Бонус</div>
+          <h3>Поддержка после марафона</h3>
+          <p>Доступ к чату и материалам навсегда. Ежемесячные чек-ины с куратором. Ты не останешься одна после финиша.</p>
+          <a href="#" class="adv-link">Подробнее</a>
+        </div>
+        <div class="adv-image adv-img-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div>
+      <div class="section-tag">Старт 1 мая</div>
+      <h2>Готова к переменам?</h2>
+      <p>Оставь заявку — мы свяжемся и расскажем детали. Количество мест ограничено: 30 человек в потоке.</p>
+    </div>
+    <div class="form-group">
+      <input type="text" placeholder="Имя">
+      <input type="tel" placeholder="Телефон">
+      <input type="email" placeholder="Email">
+      <button class="btn">Записаться на марафон</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <div class="logo">BURN<span>.</span></div>
+      <p>Фитнес-марафон для тех, кто готов к реальным изменениям. С 2024 года.</p>
+      <div class="socials">
+        <div class="social-icon">tg</div>
+        <div class="social-icon">vk</div>
+        <div class="social-icon">yt</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Марафон</h4>
+      <a href="#">Программа</a>
+      <a href="#">Результаты</a>
+      <a href="#">Отзывы</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <a href="#">hello@burn.fit</a>
+      <a href="#">+7 (999) 123-45-67</a>
+      <a href="#">Telegram</a>
+    </div>
+    <div class="footer-col">
+      <h4>Документы</h4>
+      <a href="#">Политика конфиденциальности</a>
+      <a href="#">Договор оферты</a>
+      <a href="#">Возврат средств</a>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    <span>© 2026 BURN. Все права защищены.</span>
+    <span>Сделано с любовью к спорту</span>
+  </div>
+
+</body>
+</html>
+<style>
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    body { width: 100%; }
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { height: 600px; }
+    .hero-content { padding: 0 20px; max-width: 100%; }
+    .hero h1 { font-size: 48px; }
+    .hero p { font-size: 16px; }
+    .hero-tag { font-size: 10px; }
+    .features-bar { grid-template-columns: repeat(2, 1fr); }
+    .feature-item { padding: 24px; }
+    .feature-item:nth-child(2) { border-right: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 30px; padding: 30px 20px; }
+    .stat-value { font-size: 36px; }
+    .about { grid-template-columns: 1fr; }
+    .about-text { padding: 40px 20px; }
+    .about-text h2 { font-size: 28px; }
+    .about-image { min-height: 300px; }
+    .program { padding: 40px 20px; }
+    .program h2 { font-size: 28px; }
+    .advantage-row { grid-template-columns: 1fr; }
+    .advantage-row:nth-child(even) .adv-image { order: 0; }
+    .adv-content { padding: 30px 20px; }
+    .adv-image { min-height: 200px; }
+    .cta { grid-template-columns: 1fr; padding: 40px 20px; }
+    .cta h2 { font-size: 28px; }
+    footer { grid-template-columns: 1fr 1fr; padding: 30px 20px; gap: 24px; }
+    .footer-bottom { padding: 16px 20px; flex-direction: column; gap: 8px; }
+    .btn { padding: 14px 28px; font-size: 13px; }
+    .btn-outline { margin-left: 0; margin-top: 12px; }
+  }
+</style>
